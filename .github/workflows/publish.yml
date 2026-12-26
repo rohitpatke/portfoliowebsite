@@ -1,0 +1,60 @@
+# Pull the latest pages from Notion, build the static site and publish it to GitHub Pages.
+# The synced text is never committed. Logs are public, so nothing here prints page text.
+name: Publish
+
+on:
+  schedule:
+    - cron: "17 10 * * *" # once a day, about 6 am New York
+  workflow_dispatch: # the "Run workflow" button
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Sync from Notion
+        run: python scripts/sync_notion.py
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_RESEARCH_PAGE_ID: ${{ secrets.NOTION_RESEARCH_PAGE_ID }}
+          NOTION_PROFESSIONAL_PAGE_ID: ${{ secrets.NOTION_PROFESSIONAL_PAGE_ID }}
+          NOTION_ACTIVITIES_PAGE_ID: ${{ secrets.NOTION_ACTIVITIES_PAGE_ID }}
+      - name: Test
+        run: pytest -q --tb=no
+      - name: Build
+        run: python scripts/freeze.py
+        env:
+          SITE_URL: https://rohitpatke.me/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

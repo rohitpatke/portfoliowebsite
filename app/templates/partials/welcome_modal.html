@@ -1,0 +1,53 @@
+{% from "components/portrait.html" import portrait with context %}
+{#- Welcome dialog on the homepage, first visit only. Closed in the HTML, so crawlers and
+    no-JS visitors see the page as usual; welcome.js opens it once per browser.
+    Order follows the design principles: who (photo, name, role), what I'm open to, the two
+    primary actions, then the optional tool. The joke stays, but after the facts. #}
+<dialog class="welcome" id="welcome" aria-labelledby="welcome-title" aria-describedby="welcome-role" data-welcome>
+  <button class="welcome__close" type="button" data-welcome-close aria-label="Close welcome dialog">
+    <i class="ti ti-x" aria-hidden="true"></i>
+  </button>
+
+  <div class="welcome__grid">
+    <section class="welcome__intro" aria-label="Introduction">
+      <div class="welcome__identity">
+        {{ portrait("welcome__photo", 88) }}
+        <div>
+          <h2 id="welcome-title" class="welcome__title">{{ site.name }}</h2>
+          <p id="welcome-role" class="welcome__role">{{ site.tagline }}</p>
+        </div>
+      </div>
+      {% if site.status %}
+      <p class="welcome__status"><span class="hero__status-dot" aria-hidden="true"></span>{{ site.status }}</p>
+      {% endif %}
+      <div class="welcome__actions">
+        <button class="button button--primary" type="button" data-welcome-close autofocus>
+          Explore the site<i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </button>
+        <a class="button" href="{{ url_for('main.resume') }}"><i class="ti ti-file-text" aria-hidden="true"></i>Resume</a>
+      </div>
+      <p class="welcome__aside">Enter at your own risk, or you may end up hiring me!</p>
+    </section>
+
+    <section class="welcome__peek" aria-labelledby="peek-title">
+      <h3 id="peek-title" class="welcome__peek-title"><i class="ti ti-wand" aria-hidden="true"></i>Tailor my resume to your role</h3>
+      <p class="welcome__peek-lead">Paste a job description and I'll pick the experience that fits it.</p>
+      <form class="welcome__form" action="{{ url_for('main.resume') }}" data-peek-form novalidate>
+        <label class="field-label" for="peek-jd">Job description</label>
+        <textarea class="input welcome__input" id="peek-jd" name="jd" rows="5" maxlength="8000"
+                  aria-describedby="peek-hint peek-error"
+                  placeholder="Paste the role, responsibilities and requirements…"></textarea>
+        <p class="field-hint" id="peek-hint">Matching runs in your browser; nothing is sent anywhere. <button class="text-button" type="button" data-peek-sample>Use a sample</button></p>
+        <p class="field-error" id="peek-error" aria-live="polite" data-peek-error></p>
+        <div class="welcome__form-actions">
+          <button class="button button--primary" type="submit" name="mode" value="one-page">
+            <i class="ti ti-file-text" aria-hidden="true"></i>One-page resume
+          </button>
+          <button class="button" type="submit" name="mode" value="elaborate">
+            <i class="ti ti-files" aria-hidden="true"></i>Elaborate resume
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+</dialog>

@@ -1,0 +1,13 @@
+<footer class="site-footer">
+  <div class="container footer">
+    <p class="footer__name">{{ site.name }}</p>
+    <ul class="footer__links" role="list">
+      <li><a href="{{ url_for('projects.list_projects', kind='academic') }}">Academic Projects</a></li>
+      <li><a href="{{ url_for('projects.list_projects', kind='professional') }}">Professional Projects</a></li>
+      <li><a href="{{ url_for('main.resume') }}">Resume</a></li>
+      <li><a href="{{ url_for('main.about') }}">About</a></li>
+      <li><a href="mailto:{{ site.email }}">Email</a></li>
+      <li><a href="{{ site.linkedin }}">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>

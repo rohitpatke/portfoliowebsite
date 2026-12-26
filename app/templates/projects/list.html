@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% import "components/cards.html" as cards with context %}
+{% from "components/page.html" import page_header with context %}
+
+{% set heading = "Academic Projects" if kind == "academic" else "Professional Projects" %}
+
+{% block title %}{{ heading }} · {{ site.name }}{% endblock %}
+{% block description %}{{ heading }} by {{ site.name }}: the problem, the decisions and the results.{% endblock %}
+
+{% block content %}
+{{ page_header(
+  heading,
+  ("Capstone, coursework and engineering projects" if kind == "academic" else "Case studies from the field and the office")
+    ~ " · " ~ projects | length ~ " projects, newest first",
+  "The question, the method, and the choices that shaped the results."
+    if kind == "academic" else
+  "Systems built with teams: the problem, the decisions along the way, and what changed because of them.",
+  track=kind,
+) }}
+<div class="container page-body">
+  {% if projects %}
+  {#- Hidden until list-search.js runs: without JS the full list is shown. #}
+  <div class="list-search" data-list-search hidden>
+    <label class="field-label" for="list-search-input">Filter {{ heading | lower }}</label>
+    <input class="input list-search__input" id="list-search-input" type="search" autocomplete="off"
+           placeholder="Try a skill, topic or organization, e.g. Python, solar, LEED"
+           aria-describedby="list-search-status">
+    <p class="field-hint" id="list-search-status" aria-live="polite" data-list-search-status>Showing all {{ projects | length }} projects.</p>
+  </div>
+  <div class="project-grid" data-list-grid>
+    {%- for project in projects %}
+    {{ cards.project_card(project, level=2, delay=loop.index0 % 2) }}
+    {%- endfor %}
+  </div>
+  <p class="empty" data-list-empty hidden>No projects match that filter. Clear it to see all {{ projects | length }}.</p>
+  {% else %}
+  <p class="empty">No projects published here yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script type="module" src="{{ url_for('static', filename='js/list-search.js') }}"></script>
+{% endblock %}

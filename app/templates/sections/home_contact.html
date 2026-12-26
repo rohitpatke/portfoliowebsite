@@ -1,0 +1,15 @@
+{% from "components/workspace.html" import comment %}
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="container contact__grid">
+    <div class="contact__intro">
+      <p class="section__index" aria-hidden="true">03</p>
+      <h2 id="contact-title" class="section__title section__title--large">Have a hard problem? Let's talk.</h2>
+      {{ comment(site.status, site.initials, "now", author=site.name) }}
+      <div class="contact__actions">
+        <a class="button button--primary" href="mailto:{{ site.email }}"><i class="ti ti-mail" aria-hidden="true"></i>Email</a>
+        <a class="button" href="{{ site.linkedin }}"><i class="ti ti-brand-linkedin" aria-hidden="true"></i>LinkedIn</a>
+        <a class="button" href="{{ url_for('main.resume') }}"><i class="ti ti-file-text" aria-hidden="true"></i>Resume</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.name }} · {{ site.tagline }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.headline }}{% endblock %}">
+  <meta name="color-scheme" content="light dark">
+  {%- set page_title = self.title() | trim %}
+  {%- set page_description = self.description() | trim %}
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_description }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta name="twitter:card" content="summary">
+  {%- if site_url %}
+  {%- set canonical = site_url.rstrip("/") ~ request.path %}
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:url" content="{{ canonical }}">
+  {%- if site_photo %}
+  <meta property="og:image" content="{{ site_url.rstrip('/') ~ '/static/' ~ site.photo }}">
+  {%- endif %}
+  {%- endif %}
+  {#- Reveal styles hide content only under .js; drop it if motion.js hasn't started in 3s. #}
+  <script>
+    (function (root) {
+      root.classList.add("js");
+      setTimeout(function () {
+        if (!root.classList.contains("motion-ready")) root.classList.remove("js");
+      }, 3000);
+    })(document.documentElement);
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+  {#- Icons are decorative or sit beside text, so their 235 KB stylesheet must not block the first paint. #}
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.50.0/dist/tabler-icons.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.50.0/dist/tabler-icons.min.css"></noscript>
+  {%- for sheet in ["tokens", "base", "components", "sections", "motion"] %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/' ~ sheet ~ '.css') }}">
+  {%- endfor %}
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": site.name,
+    "jobTitle": site.tagline,
+    "email": "mailto:" ~ site.email,
+    "sameAs": [site.linkedin],
+    "url": site_url or none,
+  } | tojson }}</script>
+</head>
+<body>
+  {#- Page-level dialogs go first in the DOM: when one closes, the next Tab lands on the skip
+      link at the top of the page instead of somewhere after the dialog's old position. #}
+  {% block dialogs %}{% endblock %}
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include "partials/nav.html" %}
+  <main id="main" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "partials/footer.html" %}
+  {% include "partials/chat_widget.html" %}
+  <script type="module" src="{{ url_for('static', filename='js/motion.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/nav.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

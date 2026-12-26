@@ -1,0 +1,35 @@
+{% from "components/portrait.html" import portrait with context %}
+{%- set current_kind = request.view_args.get("kind") if request.view_args else none %}
+{#- "page" on the list itself; "true" on its detail pages (current section, not current page). #}
+{%- set kind_state = "page" if request.endpoint == "projects.list_projects" else "true" %}
+{#- Without JS the links wrap onto a second row on narrow screens; nav.js turns them into a
+    "Menu" disclosure below 900 px. Name and Contact stay visible at every width. #}
+<header class="site-header">
+  <nav class="container nav" aria-label="Main" data-nav>
+    <a class="nav__brand" href="{{ url_for('main.index') }}">
+      {{ portrait("nav__portrait", 32, decorative=true) }}<span class="nav__name">{{ site.name }}</span>
+    </a>
+    <button class="button button--small nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle hidden>
+      <i class="ti ti-menu-2" aria-hidden="true"></i>Menu
+    </button>
+    <ul class="nav__links" id="nav-links" role="list" data-nav-links>
+      <li>
+        <a class="nav__link" href="{{ url_for('projects.list_projects', kind='academic') }}"
+           {%- if current_kind == "academic" %} aria-current="{{ kind_state }}"{% endif %}>Academic Projects</a>
+      </li>
+      <li>
+        <a class="nav__link" href="{{ url_for('projects.list_projects', kind='professional') }}"
+           {%- if current_kind == "professional" %} aria-current="{{ kind_state }}"{% endif %}>Professional Projects</a>
+      </li>
+      <li>
+        <a class="nav__link" href="{{ url_for('main.resume') }}"
+           {%- if request.endpoint == "main.resume" %} aria-current="page"{% endif %}>Resume</a>
+      </li>
+      <li>
+        <a class="nav__link" href="{{ url_for('main.about') }}"
+           {%- if request.endpoint == "main.about" %} aria-current="page"{% endif %}>About</a>
+      </li>
+    </ul>
+    <a class="button button--primary button--small nav__cta" href="{{ url_for('main.index') }}#contact">Contact</a>
+  </nav>
+</header>

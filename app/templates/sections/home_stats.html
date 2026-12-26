@@ -1,0 +1,15 @@
+{#- Number cards between the hero and "What I do"; values come from site.yaml `stats`. #}
+{% if stats %}
+<section class="stats-band" aria-label="At a glance">
+  <div class="container">
+    <dl class="stats">
+      {%- for stat in stats %}
+      <div class="stat" data-animate style="--delay: {{ loop.index0 }}">
+        <dt class="stat__label">{{ stat.label }}</dt>
+        <dd class="stat__value">{{ stat.value }}</dd>
+      </div>
+      {%- endfor %}
+    </dl>
+  </div>
+</section>
+{% endif %}

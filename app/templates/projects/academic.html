@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% import "components/cards.html" as cards with context %}
+
+{% block title %}{{ project.title }} · {{ site.name }}{% endblock %}
+{% block description %}{{ project.summary }}{% endblock %}
+
+{% block content %}
+<article class="paper track--academic">
+  <header class="container container--narrow paper__header">
+    <a class="back-link" href="{{ url_for('projects.list_projects', kind='academic') }}"><i class="ti ti-arrow-left" aria-hidden="true"></i>All academic projects</a>
+    <p class="eyebrow"><span class="track-dot" aria-hidden="true"></span>{{ project.venue or project.type_label }}</p>
+    <h1 class="paper__title">{{ project.title }}</h1>
+    {% if project.authors %}{{ cards.authors(project.authors) }}{% endif %}
+    <p class="paper__meta">{{ project.timeline | timeline }}{% if project.role %} · {{ project.role }}{% endif %}</p>
+    {{ cards.link_row(project.links) }}
+  </header>
+
+  {#- Key results as numbers only: a chart appears here only when a project supplies its own data. #}
+  {% if project.outcomes or project.hero_effect %}
+  <div class="container container--narrow">
+    <section class="results" id="outcomes" aria-labelledby="outcomes-title"
+             {%- if project.hero_effect %} data-effect="{{ project.hero_effect }}" data-project="{{ project.slug }}"{% endif %}>
+      <h2 class="results__label" id="outcomes-title">Key results</h2>
+      {% if project.outcomes %}
+      <dl class="metrics metrics--large">
+        {%- for outcome in project.outcomes %}{{ cards.metric_tile(outcome) }}{% endfor -%}
+      </dl>
+      {% endif %}
+    </section>
+  </div>
+  {% endif %}
+
+  <div class="container container--narrow paper__body">
+    <section class="paper__section" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title" class="paper__heading">Abstract</h2>
+      <p class="paper__abstract">{{ project.summary }}</p>
+    </section>
+
+    <section class="paper__section" id="problem" aria-labelledby="problem-title">
+      <h2 id="problem-title" class="paper__heading">Problem</h2>
+      <p>{{ project.problem }}</p>
+    </section>
+
+    {% if project.decisions %}
+    <section class="paper__section" id="decisions" aria-labelledby="decisions-title">
+      <h2 id="decisions-title" class="paper__heading">Key decisions</h2>
+      <div class="decisions">
+        {%- for decision in project.decisions %}
+        {{ cards.decision_card(decision, loop.index) }}
+        {%- endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if project.body_html %}
+    <section class="paper__section prose" id="details" aria-label="Details">
+      {{ project.body_html | safe }}
+    </section>
+    {% endif %}
+
+    <footer class="paper__footer">
+      {{ cards.skill_list(project.skills) }}
+    </footer>
+  </div>
+</article>
+{% endblock %}

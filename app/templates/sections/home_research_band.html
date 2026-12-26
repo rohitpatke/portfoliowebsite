@@ -1,0 +1,23 @@
+{% import "components/cards.html" as cards with context %}
+{#- The newest academic projects; the full list lives on /academic/. #}
+{% if academic %}
+<section class="band" id="academic" aria-labelledby="academic-title">
+  <div class="container">
+    <div class="band__inner inverse" data-animate>
+      <header class="band__header">
+        <p class="section__index" aria-hidden="true">02</p>
+        <h2 id="academic-title" class="section__title">Academic Projects</h2>
+        <p class="band__lead">Capstone, coursework and engineering projects: the question, the method and what came out of it.</p>
+      </header>
+      <ol class="publications" role="list">
+        {%- for project in academic %}
+        {{ cards.publication(project) }}
+        {%- endfor %}
+      </ol>
+      <p class="band__more">
+        <a class="text-link" href="{{ url_for('projects.list_projects', kind='academic') }}">All {{ academic_total }} academic projects <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endif %}

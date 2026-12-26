@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% import "components/cards.html" as cards with context %}
+{% from "components/page.html" import page_header with context %}
+
+{% set icons = {
+  "Judging": "gavel", "Peer review": "file-search", "Volunteering": "heart-handshake",
+  "Mentoring": "users", "Speaking": "microphone", "Leadership": "flag",
+} %}
+
+{% block title %}About · {{ site.name }}{% endblock %}
+{% block description %}{{ site.name }}, {{ site.tagline | lower }}: what I do, experience, education and activities.{% endblock %}
+{% block og_type %}profile{% endblock %}
+
+{% block content %}
+{{ page_header("About", site.tagline, site.headline, icon="user") }}
+
+<div class="container page-body about">
+  <nav class="about__toc" aria-label="On this page">
+    <ul class="link-row" role="list">
+      <li><a class="link-chip" href="#services">What I do</a></li>
+      <li><a class="link-chip" href="#experience">Experience</a></li>
+      {% if site.resume.education %}<li><a class="link-chip" href="#education">Education</a></li>{% endif %}
+      {% if groups %}<li><a class="link-chip" href="#activities">Activities</a></li>{% endif %}
+    </ul>
+  </nav>
+
+  <section class="about__section" id="services" aria-labelledby="services-title">
+    <h2 class="about__heading" id="services-title">What I do</h2>
+    <div class="services">
+      {%- for service in site.services %}
+      {{ cards.service_card(service, loop.index0) }}
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="about__section" id="experience" aria-labelledby="experience-title">
+    <h2 class="about__heading" id="experience-title">Experience</h2>
+    <ol class="timeline" role="list">
+      {%- for item in site.experience %}
+      <li class="timeline__item">
+        <time class="timeline__year" datetime="{{ item.year }}">{{ item.year }}</time>
+        <p class="timeline__text">{{ item.text }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+    {% if site.organizations %}
+    <h3 class="about__subheading">Organizations</h3>
+    <ul class="orgs" role="list">
+      {%- for org in site.organizations %}<li>{{ org }}</li>{% endfor -%}
+    </ul>
+    {% endif %}
+  </section>
+
+  {% if site.resume.education %}
+  <section class="about__section" id="education" aria-labelledby="education-title">
+    <h2 class="about__heading" id="education-title">Education</h2>
+    <ol class="timeline" role="list">
+      {%- for entry in site.resume.education %}
+      <li class="timeline__item">
+        <time class="timeline__year" datetime="{{ entry.year }}">{{ entry.year }}</time>
+        <div class="timeline__text">
+          <p class="timeline__title">{{ entry.degree }}</p>
+          <p class="timeline__meta">{{ entry.school }}{% if entry.note %} · {{ entry.note }}{% endif %}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if groups %}
+  <section class="about__section" id="activities" aria-labelledby="activities-title">
+    <h2 class="about__heading" id="activities-title">Activities</h2>
+    {%- for category, items in groups %}
+    <h3 class="about__subheading">
+      <i class="ti ti-{{ icons.get(category, 'star') }}" aria-hidden="true"></i>{{ category }}
+    </h3>
+    <div class="activity-list">
+      {%- for activity in items %}
+      <article class="card activity track--neutral" id="{{ activity.slug }}" aria-labelledby="{{ activity.slug }}-title">
+        <header class="activity__head">
+          <div>
+            <h4 class="activity__title" id="{{ activity.slug }}-title">{{ activity.title }}</h4>
+            <p class="activity__meta">
+              {{- activity.role or "" }}{% if activity.role and activity.org %} · {% endif %}{{ activity.org or "" -}}
+            </p>
+          </div>
+          <p class="activity__dates">
+            {%- if activity.start == activity.ends %}{{ activity.start | month }}{% else %}{{ activity.start | month }} – {{ activity.ends | month }}{% endif -%}
+          </p>
+        </header>
+        <p class="activity__summary">{{ activity.summary }}</p>
+        {% if activity.highlights %}
+        <dl class="metrics activity__metrics">
+          {%- for outcome in activity.highlights %}{{ cards.metric_tile(outcome) }}{% endfor -%}
+        </dl>
+        {% endif %}
+        {% if activity.body_html %}<div class="prose activity__body">{{ activity.body_html | safe }}</div>{% endif %}
+        {% set project = related.get(activity.slug) %}
+        {% if project or activity.links %}
+        <div class="link-row activity__links">
+          {% if project %}
+          <a class="link-chip" href="{{ url_for('projects.detail', kind=project.type, slug=project.slug) }}">
+            <i class="ti ti-arrow-up-right" aria-hidden="true"></i>Related {{ project.type_label | lower }} project: {{ project.title }}
+          </a>
+          {% endif %}
+          {%- for label, url in activity.links.items() %}
+          <a class="link-chip" href="{{ url }}"><i class="ti {{ cards.link_icon(label) }}" aria-hidden="true"></i>{{ label }}</a>
+          {%- endfor %}
+        </div>
+        {% endif %}
+      </article>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+# User journey analysis
+
+Review date: 2026-12-04. These are **simulated walkthroughs by the reviewer**, not studies with real participants. Interaction counts are measured on the local build at 1280 px unless stated; times are **estimates**, not measurements.
+
+| # | Persona and goal | Start | Path taken | Interactions | Friction observed | Completion | Est. time | Recommended improvement |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Recruiter, 30 s relevance check | `/` (first visit) | Modal appears → read joke title → close → read 50-word headline → scroll to stats → scroll to Selected work | 1 click + ~2 scrolls | Modal costs ~5 s; name/role not in H1; target roles only appear in the contact section near the bottom (`status`) | **Partial**: identifies "energy engineer & researcher" but not target roles or seniority within 30 s | 30–45 s | H1 = name; role line + "Open to: …" in hero; no auto modal; Resume button in hero |
+| 2 | Engineering manager, most complex project | `/` | Selected work → "Battery fleet diagnostics in Snowflake" (guess) → decisions + outcomes | 1–2 clicks | No complexity signal on cards; must guess; cards show skills only on detail | **Complete** (by guessing) | 2–4 min | Add "Featured technical deep dive" tag or order; architecture/diagram per technical case |
+| 3 | Professor, research interests and publications | `/` | Research & publications band → TinyML → read abstract, questions, results | 1 click + scrolling | Band of 21 items, mostly coursework labelled "publications"; no PDFs, DOIs or code; no statement of research interests | **Partial**: finds one strong capstone; can't verify or download anything | 3–5 min | Research page with interests, questions, methods, capstone PDF/repo; separate coursework |
+| 4 | Operations executive, measurable impact | `/` | Selected work → NYC battery rollout → Outcomes (1,600 units, 270 buildings, 12+/week) | 1 click | Impact is per-case only; home stats count projects not outcomes | **Complete** | 1–2 min | Outcome-based proof strip on home |
+| 5 | Product leader, strategic thinking | `/` → Work | Scan 20 cards → "Thermostat operations review, a product memo" → decisions | 2 clicks + scanning | No product-domain filter; memo body is very short (79 chars of body) | **Partial** | 3–5 min | Domain filter; expand product cases with problem framing and trade-offs |
+| 6 | Collaborator, shared interests | `/` | Services ("What I do") → Research list | 1 click | No explicit interests/"open to collaborate on" statement | **Partial** | 2–3 min | Research interests + collaboration line on Research and About |
+| 7 | Mobile visitor (390 px), download resume | `/` | No resume link visible in header; nav "Quick Peek" (meaning unclear) → paste JD or "Use a sample" → generate → Download PDF | 4 taps + reading | Label scent; JD required; sample produces a resume tailored to a *sample* job | **Partial** (needs the sample workaround) | 1–2 min | Static PDF one tap from header |
+| 8 | Keyboard-only, whole site | `/` | Dialog opens, focus on Explore ✓ → Escape ✓ → Tab → **focus jumps to footer** → Shift+Tab back up through ~40 controls | — | Focus lost after dialog; otherwise skip link, focus ring and order are good | **Complete with friction** | — | Return focus; drop auto-open |
+| 9 | Screen-reader user, a case study | `/professional/nyc-battery-rollout/` | (Source-based expectation) H1 → facts `dl` → H2 The problem → H2 Decisions → H3 questions with labelled option lists → H2 Outcomes `dl` | — | Not tested with AT. Expected to be clear. Decorative hero collage is hidden from AT except the comment bubble ("You · 2026 …"), which will read as if the user wrote it | **Not verified** | — | Test with VoiceOver/NVDA; change "You" label |
+| 10 | First-time visitor, how the disciplines connect | `/` | Hero sentence → services → experience notifications | Scrolling | The connection (field operations generate data → tools and models → research on control) is never stated; the visitor must infer it | **Partial** | 2–3 min | A short "How it connects" section on home and About |
+
+## Patterns
+
+- Strong content is reachable in 1–2 clicks **once the visitor knows where to look**; the friction is orientation (identity, labels) and verification (artefacts).
+- Two journeys (resume, keyboard) are blocked or degraded by the welcome dialog design.
+- Research journeys are the weakest because of labelling and missing artefacts, not because the content is thin.

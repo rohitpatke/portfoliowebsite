@@ -1,0 +1,147 @@
+# Tracks: use "academic", "professional", or "neutral" wherever a `track` is asked for.
+
+name: Rohit Patke
+initials: RP
+tagline: Energy engineer & researcher
+headline: I've spent my career at startups, helping them go from zero to one by building tools that didn't exist yet, turning messy work into repeatable processes, and scaling what works. Today I manage operations and turn what happens on site into data tools and models that drive better decisions.
+# TODO: confirm the roles you're targeting.
+status: Open to energy data, solutions engineering and product roles.
+email: darshanpatke@gmail.com
+linkedin: https://www.linkedin.com/in/rohitpatke
+# Round portrait in the nav and social previews, relative to app/static/. Use a small
+# square head-and-shoulders crop (about 320 px); profile-avatar.jpg is cropped from
+# profile.jpg. Until the file exists, your initials show instead.
+photo: img/profile-avatar.jpg
+
+# Number cards under the hero. {academic}, {professional}, {projects} and {activities}
+# are filled in with live counts; everything else is shown as written.
+stats:
+  - value: "4"
+    label: Startups I've worked in
+  - value: "{academic}"
+    label: Academic projects
+  - value: "{professional}"
+    label: Professional case studies
+  # TODO: confirm these two numbers.
+  - value: "2 & 20"
+    label: Countries & US states my clients' work reached
+
+# Resume page (/resume/). Bullets come from each project's `resume` field, which the Notion
+# sync fills from the page's "# Resume bullets" section.
+resume:
+  # The role whose bullets the resume shows before a visitor pastes a job description.
+  # Must be one of the `roles` keys below.
+  default_role: Energy Engineer
+  summary: Energy engineer and researcher with a career at startups, building the tools, processes and data models that take work from zero to one, from NYC building audits and certifications to smart-thermostat fleets and behind-the-meter battery rollouts.
+  # Shown as the header line of each organization; projects keep their own role underneath.
+  positions:
+    David Energy: Customer Success Engineer, Energy and Systems
+    Carleton Energy Consulting: Junior Energy Auditor
+    Darshan Enterprises: Associate Engineer and Project Lead
+    Kshiti Clean-tech Pvt. Ltd.: Associate Engineer
+  # TODO: confirm degree names.
+  education:
+    - degree: Ed.D. in Computer Science
+      school: Judson University
+      year: 2026
+      note: "Capstone: TinyML thermostats"
+    - degree: M.S. in Energy Management
+      school: New York Institute of Technology
+      year: 2020
+    - degree: Diploma in Renewable Energy
+      school: MIT Skills, Pune
+      year: 2018
+    - degree: B.E. in Electronics Engineering
+      school: University of Mumbai
+      year: 2017
+  # Which set of Notion bullets to use: the role whose terms best match the job description.
+  # Keys must match the bold role names under "# Resume bullets" in Notion. Title phrases
+  # (the first term in each list and any multi-word term) count more than single words.
+  roles:
+    Energy Engineer: [energy engineer, energy engineering, building energy, energy audit, energy modeling, mep, hvac, solar, battery, storage, renewable, grid, electrical, utility, der]
+    Associate Project Manager: [project manager, associate project manager, project coordinator, project management, pmp, schedule, timeline, stakeholders, vendors, subcontractors, budget, delivery]
+    Associate Product Manager: [associate product manager, apm, product analyst, user research, requirements, prototype, figma, a/b, experiments]
+    Product Manager: [product manager, product management, roadmap, product strategy, prd, go-to-market, launch, discovery, prioritization, customers]
+    Applied AI Engineer: [ai engineer, applied ai, machine learning engineer, llm, genai, generative ai, machine learning, python, agents, rag, nlp, models]
+    Customer Success Engineer: [customer success, customer success engineer, technical account manager, support engineer, onboarding, implementation, customers, escalations, retention]
+    Forward Deployed Engineer: [forward deployed, solutions engineer, field engineer, deployment engineer, implementation engineer, sales engineer, deploy, integrations, on-site, field]
+    Sustainability Consultant: [sustainability, sustainability consultant, esg, decarbonization, carbon, ghg, leed, well, energy star, local law 97, ll97, ll87, certification, climate]
+
+hero:
+  code_file: tinyml_thermostat.py
+  code_lines:
+    - "def control_step(state, forecast):"
+    - "    setpoint = infer_setpoint(forecast)"
+    - "    temp = thermal_model(state, hvac=ON)"
+    - "    return ON if temp < setpoint - DB else OFF"
+    - "# 0.53 KB after int8 quantization"
+  figure_caption: "Fig. 4: Comfort by control strategy"
+  figure_bars: [10, 21, 58, 60, 94] # no HVAC, schedule, reactive, dataset policy, ML-predictive
+  comment:
+    year: 2026
+    text: Every model was accurate enough. The control strategy is what moved comfort from 58% to 94%.
+    track: academic
+  cursors: # the first sits on the figure card, the second on the code card
+    - label: Researcher
+      track: academic
+    - label: Engineer
+      track: professional
+
+services:
+  - icon: microscope
+    title: Research
+    text: Applied machine learning for energy, from on-device thermostat models to forecasting and battery optimization, written up so others can rerun it.
+    track: academic
+  - icon: bolt
+    title: Energy engineering
+    text: Building audits and certifications (LL87, LEED, WELL, ENERGY STAR), smart thermostat fleets and behind-the-meter battery rollouts across NYC.
+    track: professional
+  - icon: database
+    title: Data & tooling
+    text: Python and Snowflake SQL that turn field problems into diagnostics, reconciliations and internal tools the team can reuse.
+    track: neutral
+
+experience:
+  - year: 2026
+    text: Completed an Ed.D. in Computer Science at Judson University with a capstone on TinyML thermostats.
+  - year: 2024
+    text: Took on field implementation for David Energy's NYC battery rollout and began building data and software tools.
+  - year: 2022
+    text: Took over smart thermostat operations for multi-site restaurant and fitness clients.
+  - year: 2021
+    text: Joined David Energy as an energy compliance and audit analyst on LL87, LEED, WELL and ENERGY STAR projects.
+  - year: 2020
+    text: Earned an MS in Energy Management at NYIT and audited 30+ NYC buildings at Carleton Energy Consulting.
+  - year: 2018
+    text: Completed a diploma in renewable energy at MIT Skills Pune and designed rooftop solar systems in Mumbai and Thane.
+  - year: 2017
+    text: Graduated in Electronics Engineering from the University of Mumbai.
+
+organizations:
+  - David Energy
+  - Judson University
+  - New York Institute of Technology
+  - Carleton Energy Consulting
+  - MIT Skills Pune
+  - University of Mumbai
+
+# Alternate terms recruiters use for each skill. Keys must match a skill used in at least
+# one project (case-insensitive); tests/test_content.py enforces this.
+skill_aliases:
+  Python: [py, python3]
+  Machine Learning: [ml, machine-learning, predictive modeling, predictive modelling]
+  TinyML: [edge ai, on-device machine learning, embedded machine learning, edge ml]
+  TensorFlow Lite: [tflite, tensorflow lite micro, tensorflow]
+  NLP: [natural language processing, text mining, text analytics]
+  Statistics: [statistical analysis, stats, hypothesis testing]
+  SQL: [postgres, postgresql, snowflake sql]
+  Snowflake: [data warehouse, snowflake sql]
+  Kafka: [apache kafka, event streaming, streaming]
+  Solar PV: [photovoltaic, photovoltaics, solar energy, pv design]
+  Battery Storage: [bess, energy storage, battery energy storage]
+  NYC Local Law 87: [ll87, local law 87, energy audit compliance]
+  LEED: [green building certification, usgbc]
+  Selenium: [browser automation, web automation]
+  SPSS: [ibm spss]
+  Figma: [ui design, wireframing]
+  Arduino: [microcontroller programming]

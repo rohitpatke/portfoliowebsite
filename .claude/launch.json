@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["run.py"],
+      "port": 5050,
+      "env": {"PORT": "5050", "FLASK_DEBUG": "1"}
+    },
+    {
+      "name": "portfolio-alt",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["run.py"],
+      "port": 5051,
+      "env": {"PORT": "5051", "FLASK_DEBUG": "1"}
+    }
+  ]
+}

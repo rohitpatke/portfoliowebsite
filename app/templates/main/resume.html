@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "components/page.html" import page_header with context %}
+
+{% block title %}Resume · {{ site.name }}{% endblock %}
+{% block description %}Resume of {{ site.name }}, {{ site.tagline | lower }}. Download it as a PDF or tailor it to a job description.{% endblock %}
+
+{% block content %}
+{% call page_header("Resume", site.tagline, icon="file-text", title_id="resume-page-title") %}
+  <p class="lead page-lead" data-resume-status aria-live="polite">Download the PDF below, or paste a job description and I'll pick the experience that fits it best. Matching runs in your browser; nothing is sent anywhere.</p>
+{% endcall %}
+<section class="container page-body resume-page" aria-labelledby="resume-page-title" data-resume-page>
+  <footer class="resume-page__actions resume-page__actions--top" data-resume-actions hidden>
+    <button class="button button--primary" type="button" data-resume-download>
+      <i class="ti ti-download" aria-hidden="true"></i>Download PDF
+    </button>
+    <p class="field-hint" data-resume-download-status aria-live="polite">Every project title links to its full case study, in the PDF too.</p>
+  </footer>
+
+  <div class="resume-toolbar" data-resume-toolbar hidden>
+    <label class="resume-toolbar__field">
+      <span class="field-label">Focus</span>
+      <select class="input resume-toolbar__select" data-resume-role></select>
+    </label>
+    <div class="resume-toolbar__field" role="group" aria-label="Resume length">
+      <span class="field-label" aria-hidden="true">Length</span>
+      <div class="resume-toolbar__modes">
+        <button class="pill" type="button" data-resume-mode="one-page" aria-pressed="true">One page</button>
+        <button class="pill" type="button" data-resume-mode="elaborate" aria-pressed="false">Elaborate</button>
+      </div>
+    </div>
+  </div>
+
+  <details class="card resume-jd" data-resume-jd>
+    <summary class="resume-jd__summary"><i class="ti ti-wand" aria-hidden="true"></i><span data-resume-jd-label>Tailor it to a job description</span></summary>
+    <form class="resume-jd__form" data-resume-form novalidate>
+      <label class="field-label" for="resume-jd-text">Job description</label>
+      <textarea class="input" id="resume-jd-text" name="jd" rows="7" maxlength="8000"
+                aria-describedby="resume-jd-error" placeholder="Paste the role, responsibilities and requirements…"></textarea>
+      <p class="field-error" id="resume-jd-error" aria-live="polite" data-resume-error></p>
+      <p class="field-hint">Matching runs in your browser; nothing is sent anywhere. <button class="text-button" type="button" data-resume-sample>Use a sample</button></p>
+      <div class="form-actions">
+        <button class="button button--primary" type="submit" name="mode" value="one-page"><i class="ti ti-file-text" aria-hidden="true"></i>One-page resume</button>
+        <button class="button" type="submit" name="mode" value="elaborate"><i class="ti ti-files" aria-hidden="true"></i>Elaborate resume</button>
+      </div>
+    </form>
+  </details>
+
+  <article class="resume-doc" data-resume-doc hidden aria-label="Resume"></article>
+
+  <noscript><p class="field-hint">The resume is built in your browser and needs JavaScript. The About page lists my experience and education, and the Academic Projects and Professional Projects pages describe the work in full.</p></noscript>
+  <script type="application/json" id="resume-data">{{ resume_data | tojson }}</script>
+  <script type="application/json" id="resume-site">{{ {"name": site.name, "tagline": site.tagline, "email": site.email, "linkedin": site.linkedin, "url": site_url} | tojson }}</script>
+</section>
+{% endblock %}
+
+{% block scripts %}
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/+esm" crossorigin>
+  <script type="module" src="{{ url_for('static', filename='js/resume.js') }}"></script>
+{% endblock %}

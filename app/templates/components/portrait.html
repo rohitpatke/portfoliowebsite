@@ -1,0 +1,11 @@
+{#- Round portrait from site.yaml `photo`, or the initials until that file exists.
+    `decorative` hides it from screen readers when the name is right next to it. #}
+{% macro portrait(class_name, size, decorative=false) -%}
+{%- if site_photo -%}
+<img class="portrait {{ class_name }}" src="{{ site_photo }}" width="{{ size }}" height="{{ size }}" decoding="async"
+     alt="{{ '' if decorative else 'Portrait of ' ~ site.name }}">
+{%- else -%}
+<span class="portrait portrait--initials track--professional {{ class_name }}"
+      {%- if decorative %} aria-hidden="true"{% else %} role="img" aria-label="{{ site.name }}"{% endif %}>{{ site.initials }}</span>
+{%- endif -%}
+{%- endmacro %}

@@ -1,0 +1,17 @@
+{#- One header for every top-level page: back link, eyebrow, display title, lead.
+    Detail pages keep their own paper/case headers but use the same back_link(). #}
+{% macro back_link(href, label) -%}
+<a class="back-link" href="{{ href }}"><i class="ti ti-arrow-left" aria-hidden="true"></i>{{ label }}</a>
+{%- endmacro %}
+
+{% macro page_header(title, eyebrow, lead="", track="neutral", icon=none, title_id="page-title") -%}
+<header class="container page-header track--{{ track }}">
+  {{ back_link(url_for("main.index"), "Home") }}
+  <p class="eyebrow">
+    {%- if icon %}<i class="ti ti-{{ icon }} eyebrow__icon" aria-hidden="true"></i>{% else %}<span class="track-dot" aria-hidden="true"></span>{% endif -%}
+    {{ eyebrow }}</p>
+  <h1 class="display page-title" id="{{ title_id }}">{{ title }}</h1>
+  {% if lead %}<p class="lead page-lead">{{ lead }}</p>{% endif %}
+  {%- if caller is defined %}{{ caller() }}{% endif %}
+</header>
+{%- endmacro %}
